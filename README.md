@@ -86,4 +86,6 @@ L'API accepte les codes banques suivants :
 *Accueil de l'API : https://api-systeme-de-transaction-bancaire.onrender.com
 Documentation interactive (Swagger UI) : https://api-systeme-de-transaction-bancaire.onrender.com/api-docs
 *ICT304 — Système de Transaction Bancaire Mobile | ATIWA KUETE Elsa Lauraine — 23V2352   
-https://api-systeme-de-transaction-bancaire.onrender.com*
+backend: https://api-systeme-de-transaction-bancaire.onrender.com
+
+frontend: https://api-systeme-de-transaction-bancaire-1pnr.onrender.com*
