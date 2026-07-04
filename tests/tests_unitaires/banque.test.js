@@ -120,6 +120,8 @@ describe('Tests du Système de Gestion de Transactions Bancaires (Intégration)'
         await logic.modifierCompte(compteId1, { nom: 'Updated' });
         const updated = await logic.getCompte(compteId1);
         expect(updated.nom).toBe('Updated');
+
+        await expect(logic.modifierCompte(999999, { nom: 'X' })).rejects.toThrow('Compte introuvable');
     });
 
     it('8. Statistiques avec base vide', async () => {

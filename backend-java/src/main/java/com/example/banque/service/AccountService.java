@@ -15,7 +15,7 @@ import java.util.Optional;
 
 @Service
 public class AccountService {
-    private static final List<String> SUPPORTED_BANKS = List.of("UBA", "ECO", "AFB", "BIC");
+    private static final List<String> SUPPORTED_BANKS = List.of("UBA", "ECO", "AFB", "BIC", "CENTRAL");
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
     private final UserRepository userRepository;

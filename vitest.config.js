@@ -15,18 +15,19 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
       reportsDirectory: './coverage',
-      exclude: [
-        'node_modules/',
-        'tests/',
-        'frontend/',
-        '**/*.config.js',
-        'dist/',
-        'menu.js',
-        'migrate-data.js',
-        'setup-admin.js',
-        'verify_withdrawal_fee.js',
-        'prismaClient.js'
-      ]
+        exclude: [
+            'node_modules/',
+            'tests/',
+            'frontend/',
+            'backend-java/',
+            '**/*.config.js',
+            'dist/',
+            'menu.js',
+            'migrate-data.js',
+            'setup-admin.js',
+            'verify_withdrawal_fee.js',
+            'prismaClient.js'
+        ]
     }
   }
 });

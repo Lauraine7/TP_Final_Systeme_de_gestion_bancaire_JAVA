@@ -2,5 +2,7 @@
     "workbench.preferredHighContrastLightColorTheme": "Visual Studio Dark",
     "workbench.preferredLightColorTheme": "Visual Studio Dark",
     "workbench.preferredDarkColorTheme": "Visual Studio Dark",
-    "workbench.preferredHighContrastColorTheme": "Visual Studio Dark"
+    "workbench.preferredHighContrastColorTheme": "Visual Studio Dark",
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.compile.nullAnalysis.mode": "automatic"
 }

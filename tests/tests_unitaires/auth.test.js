@@ -111,4 +111,19 @@ describe('Tests du Module Authentification (Unit)', () => {
         await auth.createAdmin({ email, password: 'p' });
         await expect(auth.createAdmin({ email, password: 'p' })).rejects.toThrow('Cet email est déjà utilisé');
     });
+
+    it('doit bootstrap le superadmin s\'il n\'existe pas', async () => {
+        await prisma.user.deleteMany({ where: { email: 'super@gmail.com' } });
+        await prisma.account.deleteMany({ where: { id: 999 } });
+        await expect(auth.bootstrapSuperadmin()).resolves.not.toThrow();
+        const sa = await prisma.user.findUnique({ where: { email: 'super@gmail.com' } });
+        expect(sa).not.toBeNull();
+        expect(sa.role).toBe('SUPERADMIN');
+    });
+
+    it('doit ne rien faire si le superadmin existe déjà', async () => {
+        await expect(auth.bootstrapSuperadmin()).resolves.not.toThrow();
+        const sa = await prisma.user.findUnique({ where: { email: 'super@gmail.com' } });
+        expect(sa).not.toBeNull();
+    });
 });

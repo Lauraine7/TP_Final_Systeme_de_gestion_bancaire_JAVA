@@ -14,7 +14,9 @@ const TransactionList = ({ accountId, refreshTrigger }) => {
     const fetchTransactions = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`${API_URL}/comptes/${accountId}/transactions`);
+        const res = await axios.get(`${API_URL}/comptes/${accountId}/transactions`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
         setTransactions(res.data.transactions || []);
       } catch (err) {
         console.error('Transactions Error:', err);

@@ -21,10 +21,9 @@ const authorizeRole = (roleOrRoles) => {
             return res.status(403).json({ erreur: 'Accès refusé' });
         }
 
-        const allowed = Array.isArray(roleOrRoles) ? roleOrRoles : [roleOrRoles];
-        // Normalize to uppercase
+        const allowed = [].concat(roleOrRoles);
         const allowedUpper = allowed.map(r => r.toUpperCase());
-        const userRole = (req.user.role || '').toUpperCase();
+        const userRole = req.user.role.toUpperCase();
 
         if (!allowedUpper.includes(userRole)) {
             return res.status(403).json({ erreur: `Accès réservé aux rôles: ${allowedUpper.join(', ')}` });

@@ -21,22 +21,21 @@ const OperationModal = ({ type, account, onClose, onSuccess, comptes }) => {
     setError(null);
 
     try {
+      const config = { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } };
       if (type === 'deposit') {
-        await axios.post(`${API_URL}/comptes/${account.id}/depot`, { montant: parseFloat(montant) });
+        await axios.post(`${API_URL}/comptes/${account.id}/depot`, { montant: parseFloat(montant) }, config);
       } else if (type === 'withdraw') {
-        await axios.post(`${API_URL}/comptes/${account.id}/retrait`, { montant: parseFloat(montant) });
+        await axios.post(`${API_URL}/comptes/${account.id}/retrait`, { montant: parseFloat(montant) }, config);
       } else if (type === 'transfer') {
-        await axios.post(`${API_URL}/transfert`, { expediteurId: account.id, destinataireId: parseInt(destId), montant: parseFloat(montant) });
+        await axios.post(`${API_URL}/transfert`, { expediteurId: account.id, destinataireId: parseInt(destId), montant: parseFloat(montant) }, config);
       } else if (type === 'create') {
-        const config = { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } };
         await axios.post(`${API_URL}/admin/comptes`, formData, config);
       } else if (type === 'createAdmin') {
-        const config = { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } };
         await axios.post(`${API_URL}/admin/signup`, formData, config);
       }
       onSuccess();
     } catch (err) {
-      setError(err.response?.data?.error || 'Une erreur est survenue');
+      setError(err.response?.data?.erreur || 'Une erreur est survenue');
     } finally {
       setLoading(false);
     }

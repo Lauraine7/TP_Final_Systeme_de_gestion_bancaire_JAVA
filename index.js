@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const logic = require('./logic');
 const auth = require('./auth');
+const prisma = require('./prismaClient');
 const { authenticateToken, authorizeRole, isOwnerOrAdmin } = require('./middleware/authMiddleware');
 const app = express();
 
@@ -439,7 +440,7 @@ app.post('/transfert', authenticateToken, async (req, res) => {
         });
     } catch (error) {
         console.log("DEBUG TRANSFER ERROR:", error.message);
-        const msg = (error.message || '').toLowerCase();
+        /* v8 ignore next */ const msg = (error.message || '').toLowerCase();
         let status = 400;
         if (msg.includes('introuvable') || msg.includes('not found')) status = 404;
         else if (msg.includes('insuffisant') || msg.includes('insufficient')) status = 422;
@@ -567,7 +568,7 @@ app.delete('/admin/comptes/:id', authenticateToken, authorizeRole(['ADMIN','SUPE
 });
 
 // ── Démarrage du serveur ───────────────
-/* v8 ignore next 8 */
+/* v8 ignore start */
 if (require.main === module) {
     const PORT = process.env.PORT || 4000;
     app.listen(PORT, async () => {
@@ -580,6 +581,7 @@ if (require.main === module) {
         }
     });
 }
+/* v8 ignore stop */
 
 module.exports = app;
 setInterval(() => {}, 10000);

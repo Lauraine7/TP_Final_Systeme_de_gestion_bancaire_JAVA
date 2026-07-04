@@ -5,6 +5,7 @@ import {
   Users, Activity, DollarSign, ShieldAlert,
   LogOut, TrendingUp, CreditCard, RefreshCw
 } from 'lucide-react';
+import AccountCard from './AccountCard';
 import OperationModal from './OperationModal';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
